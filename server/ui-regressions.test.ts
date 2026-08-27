@@ -39,11 +39,12 @@ describe("regresiones de acceso y precios en la UI", () => {
   it("restringe teléfonos a dígitos y valida correos con formato flexible", () => {
     expect(home).toContain("function isValidBusinessEmail");
     expect(home).toContain('type="tel" inputMode="numeric" maxLength={10}');
-    expect(home).toContain('pattern="[0-9]{10}"');
+    // Patrones HTML retirados en favor de noValidate y validación lógica
+    expect(home).not.toContain('pattern="[0-9]{10}"');
     expect(home).toContain("sanitizeLocalPhone(e.target.value)");
     expect(home).toContain("El correo debe tener un formato válido, por ejemplo cliente@correo.com.");
-    expect(home).toContain('pattern="[^\\\\s@]+@[^\\\\s@]+\\\\.[a-z]{2,}"');
-    expect(home).toContain('title="Usa un correo válido como cliente@correo.com"');
+    // Patrones HTML retirados en favor de noValidate y validación lógica
+    expect(home).not.toContain('pattern="[^\\\\s@]+@[^\\\\s@]+\\\\.[a-z]{2,}"');
     expect(home).toContain("function Couriers");
     expect(home).toContain("const phone = sanitizeLocalPhone(form.phone)");
     expect(home).toContain("isValidBusinessEmail(email)");
@@ -137,10 +138,11 @@ describe("regresiones de acceso y precios en la UI", () => {
     expect(home).toContain('deleteArchived.useMutation');
   });
 
-  it("exige teléfono local de 10 dígitos en todos los formularios de clientes", () => {
+  it("exige teléfono local de 10 dígitos y desactiva validación HTML nativa", () => {
     expect(home).toContain('type="tel" inputMode="numeric" maxLength={10}');
     expect(home).toContain('sanitizeLocalPhone(e.target.value)');
     expect(home).toContain('El teléfono debe tener exactamente 10 dígitos numéricos, sin indicativo.');
+    expect(home).toContain('noValidate');
   });
 
   it("protege clientes y valida teléfono y correo antes de crear duplicados", () => {

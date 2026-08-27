@@ -303,3 +303,9 @@
 - [x] Ajustar la regla de correo para permitir formatos válidos (incluyendo .com y otros dominios si es necesario)
 - [x] Verificar el guardado persistente en el panel administrativo
 - [x] Actualizar pruebas de regresión y guía de sustentación si cambia la regla
+
+## Bug: Bloqueo de validación HTML en correo (Solicitud Pública)
+- [x] Identificar por qué el patrón HTML `pattern` bloquea correos válidos en el formulario público
+- [x] Ajustar el atributo `pattern` y `type="email"` para que el navegador acepte dominios comunes
+- [x] Verificar el envío del formulario público en el entorno de desarrollo
+- [x] Asegurar que el mensaje de error personalizado no impida el envío correcto
