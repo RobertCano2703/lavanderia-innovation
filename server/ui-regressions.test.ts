@@ -36,14 +36,14 @@ describe("regresiones de acceso y precios en la UI", () => {
     expect(css).toContain('.delete-icon');
   });
 
-  it("restringe teléfonos a dígitos y valida correos con formato .com", () => {
+  it("restringe teléfonos a dígitos y valida correos con formato flexible", () => {
     expect(home).toContain("function isValidBusinessEmail");
     expect(home).toContain('type="tel" inputMode="numeric" maxLength={10}');
     expect(home).toContain('pattern="[0-9]{10}"');
     expect(home).toContain("sanitizeLocalPhone(e.target.value)");
     expect(home).toContain("El correo debe tener un formato válido, por ejemplo cliente@correo.com.");
-    expect(home).toContain('pattern="[^\\\\s@]+@[^\\\\s@]+\\\\.com"');
-    expect(home).toContain('title="Usa un correo como cliente@correo.com"');
+    expect(home).toContain('pattern="[^\\\\s@]+@[^\\\\s@]+\\\\.[a-z]{2,}"');
+    expect(home).toContain('title="Usa un correo válido como cliente@correo.com"');
     expect(home).toContain("function Couriers");
     expect(home).toContain("const phone = sanitizeLocalPhone(form.phone)");
     expect(home).toContain("isValidBusinessEmail(email)");

@@ -292,3 +292,14 @@
 - [x] Reemplazar window.confirm por un diálogo visual consistente con Tickets archivados
 - [x] Mostrar nombre del domiciliario y acciones explícitas Cancelar y Eliminar
 - [x] Añadir pruebas y verificar el diálogo en escritorio y móvil
+
+## Guía de sustentación del proyecto
+- [x] Crear guía con discurso inicial y explicación del objetivo
+- [x] Preparar preguntas y respuestas sobre funcionalidades, tecnología, base de datos y seguridad
+- [x] Preparar respuestas sobre validaciones, pruebas, impresión POS, limitaciones y mejoras futuras
+
+## Bug: Error al guardar correo en Clientes
+- [x] Diagnosticar por qué la validación rechaza correos válidos en el módulo de Clientes
+- [x] Ajustar la regla de correo para permitir formatos válidos (incluyendo .com y otros dominios si es necesario)
+- [x] Verificar el guardado persistente en el panel administrativo
+- [x] Actualizar pruebas de regresión y guía de sustentación si cambia la regla
