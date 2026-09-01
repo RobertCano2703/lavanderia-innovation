@@ -311,11 +311,10 @@ export async function listTickets() {
   }));
 }
 
-export async function getPublicTicketStatus(ticketNumber: string, phone: string) {
+export async function getPublicTicketStatus(ticketNumber: string) {
   const db = await getDb();
   if (!db) throw new Error("La base de datos no está disponible");
 
-  const normalizedPhone = normalizePhone(phone);
   const rows = await db
     .select({ 
       ticket: tickets, 
@@ -325,12 +324,7 @@ export async function getPublicTicketStatus(ticketNumber: string, phone: string)
     .from(tickets)
     .innerJoin(clients, eq(tickets.clientId, clients.id))
     .leftJoin(deliveryPersonnel, eq(tickets.deliveryPersonnelId, deliveryPersonnel.id))
-    .where(
-      and(
-        eq(tickets.ticketNumber, ticketNumber.trim()),
-        eq(clients.phone, normalizedPhone)
-      )
-    )
+    .where(eq(tickets.ticketNumber, ticketNumber.trim()))
     .limit(1);
 
   if (rows.length === 0) return null;

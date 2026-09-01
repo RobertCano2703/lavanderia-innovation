@@ -57,8 +57,8 @@ export const appRouter = router({
     deleteArchived: publicProcedure.input(z.object({ id: z.number().int().positive() })).mutation(({ input }) => deleteArchivedTicket(input.id)),
     createPublic: publicProcedure.input(publicTicketInput).mutation(({ input }) => createPublicTicket(input)),
     getPublicStatus: publicProcedure
-      .input(z.object({ ticketNumber: z.string().min(1), phone: z.string().min(1) }))
-      .query(({ input }) => getPublicTicketStatus(input.ticketNumber, input.phone)),
+      .input(z.object({ ticketNumber: z.string().min(1) }))
+      .query(({ input }) => getPublicTicketStatus(input.ticketNumber)),
   }),
 });
 

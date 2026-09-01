@@ -316,3 +316,10 @@
 - [x] Mostrar estado actual del ticket y nombre del domiciliario asignado
 - [x] Añadir validaciones de seguridad para evitar acceso no autorizado a datos de otros clientes
 - [x] Verificar la funcionalidad en escritorio y móvil con pruebas de regresión
+
+## Ajustes finales de recibo, consulta y numeración
+- [x] Corregir datos del cliente y dirección en el recibo POS (usar datos reales del ticket)
+- [x] Cambiar consulta pública para que pida únicamente el número de ticket
+- [x] Establecer consecutivos de tickets desde el #1 (TK-000001) en adelante
+- [x] Verificar que los tickets históricos conserven su integridad y visualización
+- [x] Añadir pruebas de regresión y verificar en escritorio y móvil
