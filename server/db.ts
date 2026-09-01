@@ -310,3 +310,36 @@ export async function listTickets() {
     notes: ticket.notes || "",
   }));
 }
+
+export async function getPublicTicketStatus(ticketNumber: string, phone: string) {
+  const db = await getDb();
+  if (!db) throw new Error("La base de datos no está disponible");
+
+  const normalizedPhone = normalizePhone(phone);
+  const rows = await db
+    .select({ 
+      ticket: tickets, 
+      client: clients, 
+      courier: deliveryPersonnel 
+    })
+    .from(tickets)
+    .innerJoin(clients, eq(tickets.clientId, clients.id))
+    .leftJoin(deliveryPersonnel, eq(tickets.deliveryPersonnelId, deliveryPersonnel.id))
+    .where(
+      and(
+        eq(tickets.ticketNumber, ticketNumber.trim()),
+        eq(clients.phone, normalizedPhone)
+      )
+    )
+    .limit(1);
+
+  if (rows.length === 0) return null;
+
+  const { ticket, courier } = rows[0];
+  return {
+    ticketNumber: ticket.ticketNumber,
+    status: ticket.status,
+    courierName: courier?.name || "Sin asignar",
+    updatedAt: ticket.updatedAt,
+  };
+}

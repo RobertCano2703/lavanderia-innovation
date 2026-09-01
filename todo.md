@@ -309,3 +309,10 @@
 - [x] Ajustar el atributo `pattern` y `type="email"` para que el navegador acepte dominios comunes
 - [x] Verificar el envío del formulario público en el entorno de desarrollo
 - [x] Asegurar que el mensaje de error personalizado no impida el envío correcto
+
+## Consulta pública de estado de ticket
+- [x] Definir procedimiento tRPC público para consultar tickets por número y teléfono
+- [x] Implementar sección "Consulta tu pedido" en la página inicial
+- [x] Mostrar estado actual del ticket y nombre del domiciliario asignado
+- [x] Añadir validaciones de seguridad para evitar acceso no autorizado a datos de otros clientes
+- [x] Verificar la funcionalidad en escritorio y móvil con pruebas de regresión
