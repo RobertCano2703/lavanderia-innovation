@@ -323,3 +323,10 @@
 - [x] Establecer consecutivos de tickets desde el #1 (TK-000001) en adelante
 - [x] Verificar que los tickets históricos conserven su integridad y visualización
 - [x] Añadir pruebas de regresión y verificar en escritorio y móvil
+
+## Normalización de numeración y métricas del Dashboard
+- [x] Normalizar tickets existentes y futuros al formato TK-1, TK-2, TK-3...
+- [x] Implementar porcentajes reales en las tarjetas del Dashboard basados en datos operativos
+- [x] Verificar la integridad de las referencias históricas de tickets
+- [x] Añadir pruebas de regresión para numeración y cálculos de métricas
+- [x] Validar visualmente el Dashboard en escritorio y móvil

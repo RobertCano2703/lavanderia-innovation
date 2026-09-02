@@ -17,9 +17,9 @@ describe("Public Ticket Status", () => {
     vi.clearAllMocks();
   });
 
-  it("debería retornar el estado del ticket si el número y el teléfono coinciden", async () => {
+  it("debería retornar el estado del ticket si el número coincide", async () => {
     const mockTicket = {
-      ticketNumber: "TK-123456",
+      ticketNumber: "TK-1",
       status: "EnProceso",
       courierName: "Carlos Méndez",
       updatedAt: new Date(),
@@ -27,16 +27,16 @@ describe("Public Ticket Status", () => {
     
     vi.mocked(getPublicTicketStatus).mockResolvedValue(mockTicket);
 
-    const result = await getPublicTicketStatus("TK-123456", "3000000000");
+    const result = await getPublicTicketStatus("TK-1");
     
     expect(result).toEqual(mockTicket);
-    expect(getPublicTicketStatus).toHaveBeenCalledWith("TK-123456", "3000000000");
+    expect(getPublicTicketStatus).toHaveBeenCalledWith("TK-1");
   });
 
-  it("debería retornar null si el ticket no existe o los datos no coinciden", async () => {
+  it("debería retornar null si el ticket no existe", async () => {
     vi.mocked(getPublicTicketStatus).mockResolvedValue(null);
 
-    const result = await getPublicTicketStatus("TK-999999", "3000000000");
+    const result = await getPublicTicketStatus("TK-999");
     
     expect(result).toBeNull();
   });

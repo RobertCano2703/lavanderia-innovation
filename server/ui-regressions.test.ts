@@ -77,6 +77,13 @@ describe("regresiones de acceso y precios en la UI", () => {
     expect(home).toContain("id: result.clientId");
   });
 
+  it("muestra porcentajes reales en el Dashboard basados en la distribución de tickets", () => {
+    expect(home).toContain("const total = Math.max(1, tickets.length)");
+    expect(home).toContain("Math.round((value / total) * 100)");
+    expect(home).toContain("className=\"metric-trend\">{percentage}%</span>");
+    expect(home).not.toContain('className="metric-trend">+12%</span>');
+  });
+
   it("restaura la sesión mediante auth.me y la elimina solo al cerrar sesión", () => {
     expect(home).toContain("trpc.auth.me.useQuery");
     expect(home).toContain("authMe.data");
@@ -129,7 +136,7 @@ describe("regresiones de acceso y precios en la UI", () => {
   });
 
   it("protege tickets con consecutivo visible, archivo lógico y módulo histórico", () => {
-    expect(home).toContain('"TK-" + String(Math.max(0, ...tickets.map(ticket => ticket.id)) + 1).padStart(6, "0")');
+    expect(home).toContain('"TK-" + (Math.max(0, ...tickets.map(ticket => { const num = parseInt(ticket.ticket.replace("TK-", "")); return isNaN(num) ? 0 : num; })) + 1)');
     expect(home).toContain('trpc.tickets.archived.useQuery');
     expect(home).toContain('trpc.tickets.archive.useMutation');
     expect(home).toContain('module === "ticketsArchivados"');

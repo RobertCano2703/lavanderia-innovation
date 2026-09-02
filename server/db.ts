@@ -151,7 +151,7 @@ function makeProvisionalTicketNumber() {
 }
 
 function makeTicketNumberFromId(id: number) {
-  return `TK-${String(id).padStart(6, "0")}`;
+  return `TK-${id}`;
 }
 
 export async function createPublicTicket(input: PublicTicketInput) {
