@@ -230,6 +230,14 @@ export async function archiveTicket(id: number) {
   return { success: true } as const;
 }
 
+export async function updateTicketStatus(id: number, status: "Pendiente" | "EnProceso" | "Enrutado" | "Entregado" | "Cancelado") {
+  const db = await getDb();
+  if (!db) throw new Error("La base de datos no está disponible");
+  const result = await db.update(tickets).set({ status }).where(and(eq(tickets.id, id), isNull(tickets.archivedAt)));
+  if (!result[0] || Number(result[0].affectedRows ?? 0) === 0) throw new Error("El ticket activo ya no está disponible");
+  return { success: true } as const;
+}
+
 export async function updateArchivedTicket(input: { id: number; status: "Pendiente" | "EnProceso" | "Enrutado" | "Entregado" | "Cancelado"; totalAmount: number; notes?: string }) {
   const db = await getDb();
   if (!db) throw new Error("La base de datos no está disponible");

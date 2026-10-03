@@ -80,8 +80,14 @@ describe("regresiones de acceso y precios en la UI", () => {
   it("muestra porcentajes reales en el Dashboard basados en la distribución de tickets", () => {
     expect(home).toContain("const total = Math.max(1, tickets.length)");
     expect(home).toContain("Math.round((value / total) * 100)");
-    expect(home).toContain("className=\"metric-trend\">{percentage}%</span>");
+    expect(home).toContain("className=\"metric-trend\">+{percentage}%</span>");
     expect(home).not.toContain('className="metric-trend">+12%</span>');
+  });
+
+  it("envía los cambios de estado al backend para conservarlos después de recargar", () => {
+    expect(home).toContain("trpc.tickets.updateStatus.useMutation");
+    expect(home).toContain("onStatusChange={(id, status) => updateTicketStatus.mutate({ id, status })}");
+    expect(home).toContain("onStatusChange={onStatusChange}");
   });
 
   it("restaura la sesión mediante auth.me y la elimina solo al cerrar sesión", () => {
