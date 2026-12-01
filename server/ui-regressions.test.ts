@@ -86,8 +86,13 @@ describe("regresiones de acceso y precios en la UI", () => {
 
   it("envía los cambios de estado al backend para conservarlos después de recargar", () => {
     expect(home).toContain("trpc.tickets.updateStatus.useMutation");
-    expect(home).toContain("onStatusChange={(id, status) => updateTicketStatus.mutate({ id, status })}");
+    expect(home).toContain("courierName: ticket?.courier");
+    expect(home).toContain("onSaveAssignment={(id, status, courierName) => updateTicketStatus.mutate({ id, status, courierName })}");
     expect(home).toContain("onStatusChange={onStatusChange}");
+  });
+
+  it("persiste el domiciliario al editar un ticket", () => {
+    expect(home).toContain("onSaveAssignment(editing.id, form.status, form.courier)");
   });
 
   it("restaura la sesión mediante auth.me y la elimina solo al cerrar sesión", () => {
