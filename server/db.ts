@@ -154,6 +154,18 @@ function makeTicketNumberFromId(id: number) {
   return `TK-${id}`;
 }
 
+async function resolveDeliveryPersonnelId(name: string | undefined, phone?: string) {
+  const db = await getDb();
+  if (!db || !name || name.trim() === "" || name === "Sin asignar" || name === "—") return null;
+  const normalizedName = name.trim();
+  const existing = await db.select({ id: deliveryPersonnel.id }).from(deliveryPersonnel).where(eq(deliveryPersonnel.name, normalizedName)).limit(1);
+  if (existing[0]) return existing[0].id;
+  const normalizedPhone = phone?.replace(/\D/g, "");
+  if (!normalizedPhone || normalizedPhone.length < 10) throw new Error("El domiciliario seleccionado no tiene un teléfono válido");
+  const inserted = await db.insert(deliveryPersonnel).values({ name: normalizedName, phone: normalizedPhone, isActive: true });
+  return Number(inserted[0].insertId);
+}
+
 export async function createPublicTicket(input: PublicTicketInput) {
   const db = await getDb();
   if (!db) throw new Error("La base de datos no está disponible");
@@ -230,7 +242,7 @@ export async function archiveTicket(id: number) {
   return { success: true } as const;
 }
 
-export async function updateTicketStatus(id: number, status: "Pendiente" | "EnProceso" | "Enrutado" | "Entregado" | "Cancelado", courierName?: string) {
+export async function updateTicketStatus(id: number, status: "Pendiente" | "EnProceso" | "Enrutado" | "Entregado" | "Cancelado", courierName?: string, courierPhone?: string) {
   const db = await getDb();
   if (!db) throw new Error("La base de datos no está disponible");
   let deliveryPersonnelId: number | null | undefined;
@@ -238,13 +250,20 @@ export async function updateTicketStatus(id: number, status: "Pendiente" | "EnPr
     if (courierName.trim() === "" || courierName === "Sin asignar" || courierName === "—") {
       deliveryPersonnelId = null;
     } else {
-      const courier = await db.select({ id: deliveryPersonnel.id }).from(deliveryPersonnel).where(eq(deliveryPersonnel.name, courierName.trim())).limit(1);
-      if (!courier[0]) throw new Error("El domiciliario seleccionado no existe");
-      deliveryPersonnelId = courier[0].id;
+      deliveryPersonnelId = await resolveDeliveryPersonnelId(courierName, courierPhone);
     }
   }
   const result = await db.update(tickets).set({ status, ...(deliveryPersonnelId !== undefined ? { deliveryPersonnelId } : {}) }).where(and(eq(tickets.id, id), isNull(tickets.archivedAt)));
   if (!result[0] || Number(result[0].affectedRows ?? 0) === 0) throw new Error("El ticket activo ya no está disponible");
+  return { success: true } as const;
+}
+
+export async function updateDeliveryPersonnelActive(name: string, phone: string, isActive: boolean) {
+  const db = await getDb();
+  if (!db) throw new Error("La base de datos no está disponible");
+  const id = await resolveDeliveryPersonnelId(name, phone);
+  if (!id) throw new Error("El domiciliario seleccionado no es válido");
+  await db.update(deliveryPersonnel).set({ isActive }).where(eq(deliveryPersonnel.id, id));
   return { success: true } as const;
 }
 

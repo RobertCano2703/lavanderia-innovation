@@ -4,7 +4,7 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { sdk } from "./_core/sdk";
 import { publicProcedure, router } from "./_core/trpc";
-import { archiveTicket, createLocalUser, createPublicTicket, deleteArchivedTicket, deleteLocalUser, getPublicTicketStatus, listArchivedTickets, listClients, listLocalUsers, listTickets, updateArchivedTicket, updateLocalUser, updateTicketStatus, upsertUser, verifyLocalUserCredentials } from "./db";
+import { archiveTicket, createLocalUser, createPublicTicket, deleteArchivedTicket, deleteLocalUser, getPublicTicketStatus, listArchivedTickets, listClients, listLocalUsers, listTickets, updateArchivedTicket, updateDeliveryPersonnelActive, updateLocalUser, updateTicketStatus, upsertUser, verifyLocalUserCredentials } from "./db";
 import { COOKIE_NAME, ONE_YEAR_MS } from "../shared/const";
 
 const publicTicketInput = z.object({
@@ -53,13 +53,16 @@ export const appRouter = router({
     list: publicProcedure.query(() => listTickets()),
     archived: publicProcedure.query(() => listArchivedTickets()),
     archive: publicProcedure.input(z.object({ id: z.number().int().positive() })).mutation(({ input }) => archiveTicket(input.id)),
-    updateStatus: publicProcedure.input(z.object({ id: z.number().int().positive(), status: z.enum(["Pendiente", "EnProceso", "Enrutado", "Entregado", "Cancelado"]), courierName: z.string().optional() })).mutation(({ input }) => updateTicketStatus(input.id, input.status, input.courierName)),
+    updateStatus: publicProcedure.input(z.object({ id: z.number().int().positive(), status: z.enum(["Pendiente", "EnProceso", "Enrutado", "Entregado", "Cancelado"]), courierName: z.string().optional(), courierPhone: z.string().optional() })).mutation(({ input }) => updateTicketStatus(input.id, input.status, input.courierName, input.courierPhone)),
     updateArchived: publicProcedure.input(z.object({ id: z.number().int().positive(), status: z.enum(["Pendiente", "EnProceso", "Enrutado", "Entregado", "Cancelado"]), totalAmount: z.number().nonnegative(), notes: z.string().optional() })).mutation(({ input }) => updateArchivedTicket(input)),
     deleteArchived: publicProcedure.input(z.object({ id: z.number().int().positive() })).mutation(({ input }) => deleteArchivedTicket(input.id)),
     createPublic: publicProcedure.input(publicTicketInput).mutation(({ input }) => createPublicTicket(input)),
     getPublicStatus: publicProcedure
       .input(z.object({ ticketNumber: z.string().min(1) }))
       .query(({ input }) => getPublicTicketStatus(input.ticketNumber)),
+  }),
+  deliveryPersonnel: router({
+    updateActive: publicProcedure.input(z.object({ name: z.string().trim().min(1), phone: z.string().min(1), isActive: z.boolean() })).mutation(({ input }) => updateDeliveryPersonnelActive(input.name, input.phone, input.isActive)),
   }),
 });
 
